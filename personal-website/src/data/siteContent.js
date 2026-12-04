@@ -233,6 +233,28 @@ export const soccerGallery = Object.entries(soccerGalleryImages)
 
 export const soccerAwards = [
   {
+    id: 'all-america',
+    featured: true,
+    title: 'United Soccer Coaches All American',
+    years: '2026',
+    distinction: 'NCAA Division III · Fourth Team',
+    description: 'Selected as a midfielder on the 2026 United Soccer Coaches NCAA Division III Men’s All-America Fourth Team.',
+    sources: [
+      { url: 'https://unitedsoccercoaches.org/2026-united-soccer-coaches-ncaa-division-iii-mens-all-america-teams-announced/', label: 'Official All-America teams' },
+      { url: 'https://athletics.cmu.edu/sports/msoc/2026-27/releases/20261203pcm8ov', label: 'CMU Athletics announcement' },
+    ],
+  },
+  {
+    title: 'United Soccer Coaches First Team All-Region VII',
+    years: '2026',
+    description: 'Named to the 2026 NCAA Division III Men’s All-Region VII First Team as a midfielder for Carnegie Mellon.',
+    logo: tartanLogo,
+    logoAlt: 'Tartan Athletics Logo',
+    sources: [
+      { url: 'https://unitedsoccercoaches.org/wp-content/uploads/2026/12/2026-NCAA-D3-Men-All-Region-Teams.pdf#page=13', label: 'Official All-Region VII teams (PDF)' },
+    ],
+  },
+  {
     title: 'CSC Academic All-District',
     years: '2024, 2026',
     description: 'Named to the NCAA Division III men’s soccer Academic All-District team by College Sports Communicators and advanced to the 2026 Academic All-America ballot.',

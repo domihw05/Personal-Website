@@ -5,6 +5,15 @@ import { soccerAwards, soccerGallery } from '../data/siteContent'
 
 const galleryIntervalMs = 5000
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
+const featuredAward = soccerAwards.find((award) => award.featured)
+
+function HonorStar() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="m12 2.5 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.06l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z" />
+    </svg>
+  )
+}
 
 function SoccerPhotoGallery() {
   const viewport = useRef(null)
@@ -106,6 +115,10 @@ function SoccerPage() {
             I’ve played in the ECNL and USL League Two and captained Carnegie Mellon for three seasons.
             Here’s a look at my time with the Tartans, from my career goals to our first NCAA Final Four run.
           </p>
+          <a className="soccer-honor-badge" href={`#${featuredAward.id}`}>
+            <HonorStar />
+            <span>{featuredAward.title}</span>
+          </a>
         </div>
 
         <figure className="soccer-hero-photo">
@@ -134,8 +147,23 @@ function SoccerPage() {
           </p>
         </div>
 
+        <article className="soccer-honor-feature" id={featuredAward.id} aria-labelledby="soccer-honor-title">
+          <div className="soccer-honor-seal"><HonorStar /></div>
+          <div className="soccer-honor-content">
+            <p className="card-kicker">{featuredAward.years} · National honor</p>
+            <h3 id="soccer-honor-title">{featuredAward.title}</h3>
+            <p className="soccer-honor-distinction">{featuredAward.distinction}</p>
+            <p>{featuredAward.description}</p>
+            <div className="soccer-award-sources">
+              {featuredAward.sources.map(({ url, label }) => (
+                <a className="section-link" href={url} key={url}>{label}</a>
+              ))}
+            </div>
+          </div>
+        </article>
+
         <div className="card-grid soccer-awards-grid">
-          {soccerAwards.map((award) => (
+          {soccerAwards.filter((award) => !award.featured).map((award) => (
             <article className="info-card soccer-award-card" key={award.title}>
               <div className="soccer-award-header">
                 <div className="soccer-award-logo">

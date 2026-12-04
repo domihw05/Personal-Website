@@ -21,25 +21,14 @@ export default function HomeHero() {
             Dominic <span>Hoar-Weiler</span>
           </h1>
           <p className="hero-lead">
-            I build software and data tools for machine learning and sports analytics.
-            I also captain Carnegie Mellon men&apos;s soccer.
+            I build software and data tools for machine learning and sports analytics. I also captain
+            Carnegie Mellon men&apos;s soccer and was named a{' '}
+            <Link to="/soccer#all-america" className="hero-award">United Soccer Coaches All American</Link>.
           </p>
 
           <div className="hero-actions">
             <a href="#work" className="hero-work-link">
               View selected work <span aria-hidden="true">↓</span>
-            </a>
-            <Link to="/experience" className="secondary-link">
-              Experience
-            </Link>
-          </div>
-
-          <div className="hero-notes">
-            <Link to="/soccer" className="hero-award">
-              2026 First Team All-UAA <span aria-hidden="true">↗</span>
-            </Link>
-            <a href="#off-the-clock" className="hero-award">
-              Off the clock <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>

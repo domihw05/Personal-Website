@@ -281,18 +281,10 @@
   line-height: 1.6;
 }
 
-.hero-notes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  margin-top: 1.25rem;
-}
-
 .hero-award {
   color: var(--hero-gold);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-underline-offset: 0.23em;
+  text-decoration-color: #dfbd8e80;
+  text-underline-offset: 0.2em;
 }
 
 .hero-award:hover {
@@ -309,7 +301,6 @@
   line-height: 1.72;
 }
 
-.hero-actions,
 .project-links,
 .section-actions {
   display: flex;
@@ -319,8 +310,7 @@
 }
 
 .hero-actions {
-  margin-top: 1.4rem;
-  gap: 0.65rem 1.2rem;
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
 }
 
 .hero-work-link {
@@ -343,15 +333,6 @@
 
 .hero-panel a:focus-visible {
   outline-color: var(--hero-gold);
-}
-
-.hero-actions .secondary-link {
-  border-bottom-color: rgba(245, 241, 231, 0.38);
-  color: var(--hero-light);
-}
-
-.hero-actions .secondary-link:hover {
-  color: var(--hero-gold);
 }
 
 .section-actions {
@@ -393,10 +374,6 @@
   content: '↗';
   margin-left: 0.48rem;
   transition: transform 180ms ease;
-}
-
-.hero-actions .secondary-link::after {
-  content: '→';
 }
 
 .secondary-link:hover,
@@ -2720,8 +2697,96 @@
   margin-top: 3rem;
 }
 
-.soccer-awards-grid {
+.soccer-awards-section {
+  display: grid;
+  row-gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+.soccer-awards-section .soccer-awards-grid {
+  margin-top: 0;
   column-gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.soccer-honor-badge,
+.soccer-honor-seal {
+  background: linear-gradient(
+    112deg,
+    #d9a74e 0%,
+    #f7d78a 24%,
+    #fff5d4 40%,
+    #ffebaf 46%,
+    #eac170 61%,
+    #ca923d 78%,
+    #efca7b 100%
+  ) 6% 50% / 280% 100%;
+  box-shadow: inset 0 1px 0 #fff7cfbb, inset 0 -1px 0 #80490c33;
+  color: #3b260b;
+}
+
+.soccer-honor-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.75rem;
+  gap: 0.55rem;
+  margin-top: clamp(1.25rem, 3vw, 1.85rem);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #e0b768;
+  border-radius: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.soccer-honor-badge:is(:hover, :focus-visible) {
+  border-color: #fff0c0;
+  box-shadow: inset 0 1px 0 #fff7cfbb, 0 0 0 3px #f4d08236;
+}
+
+.soccer-honor-badge svg { width: 1rem; height: 1rem; flex: none; }
+
+.soccer-honor-feature {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.8rem, 3vw, 1.85rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid #d0b47c;
+  border-radius: 0.4rem;
+  background: linear-gradient(117deg, #f1dfb6, #fff8e5 55%, #faf0d5);
+  box-shadow: inset 0 1px 0 #fffcf4;
+  color: #41321d;
+  scroll-margin-top: 7rem;
+}
+
+.soccer-honor-seal {
+  display: grid;
+  place-items: center;
+  width: clamp(2rem, 7.5vw, 3.9rem);
+  aspect-ratio: 1;
+  border: 1px solid #a47532;
+  border-radius: 50%;
+}
+
+.soccer-honor-seal svg { width: 52%; height: 52%; }
+.soccer-honor-content { display: grid; gap: 0.75rem; }
+.soccer-honor-content .soccer-award-sources { margin-top: 0.3rem; }
+.soccer-honor-content .card-kicker { color: #71501f; }
+.soccer-honor-content h3 { margin: 0; font-size: clamp(1.45rem, 4vw, 2.4rem); line-height: 1.12; }
+.soccer-honor-distinction { font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .soccer-honor-badge,
+  .soccer-honor-seal {
+    animation: soccer-gold-sweep 3.8s ease-out both;
+  }
+
+  @keyframes soccer-gold-sweep {
+    0%, 18% { background-position: 100% 50%; }
+    54%, 100% { background-position: 6% 50%; }
+  }
 }
 
 .soccer-award-card {
