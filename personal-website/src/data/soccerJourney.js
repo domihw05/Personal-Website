@@ -68,13 +68,46 @@ export const ncaaRun = [
   {
     round: 'National semifinal',
     date: '2026-12-04',
-    opponent: 'Cortland',
+    opponent: 'SUNY Cortland',
     logo: cortlandLogo,
     npi: 17,
     coaches: 18,
-    kickoff: '6:30 p.m. ET',
+    result: 'L 0–1 (OT)',
+    note: '92:33 · Cortland golden goal',
     location: 'Historic Crew Stadium, Columbus',
-    source: 'https://www.cortlandreddragons.com/news/2026/11/22/mens-soccer-18-cortland-advances-to-ncaa-semifinals-with-2-0-win-over-19-denison.aspx',
+    source: 'https://www.cortlandreddragons.com/sports/mens-soccer/stats/2026/-25-carnegie-mellon/boxscore/12085',
+  },
+]
+
+const pittsburghSoccerNow = 'https://pittsburghsoccernow.com/2026/12'
+
+export const semifinalPressConference = {
+  date: '2026-12-04',
+  videoId: 'VYMNWgXMLOQ',
+  title: 'Carnegie Mellon national semifinal press conference',
+}
+
+export const finalFourCoverage = [
+  {
+    date: '2026-12-05',
+    format: 'Match recap',
+    title: 'Landmark Run Ends in Columbus',
+    summary: 'The golden goal that ended our run, and what we said in the press room afterward.',
+    url: `${pittsburghSoccerNow}/05/landmark-run-ends-in-columbus-cortland-golden-goal-halts-cmus-historic-postseason/`,
+  },
+  {
+    date: '2026-12-04',
+    format: 'Feature',
+    title: 'Time, Trust and Continuity',
+    summary: 'How Coach Bowman built a Final Four team and what it meant for our senior class.',
+    url: `${pittsburghSoccerNow}/04/time-trust-and-continuity-how-carnegie-mellon-built-a-ncaa-division-iii-final-four-contender-the-old-school-way/`,
+  },
+  {
+    date: '2026-12-01',
+    format: 'Podcast',
+    title: 'Sounding Off on Soccer',
+    summary: 'Coach Bowman and I joined John Krysinsky to talk about the Bowdoin win and how we got to Columbus.',
+    url: `${pittsburghSoccerNow}/01/sounding-off-on-soccer-carnegie-mellons-historic-final-four-journey-with-head-coach-brandon-bowman-and-captain-dominic-hoar-weiler/`,
   },
 ]
 

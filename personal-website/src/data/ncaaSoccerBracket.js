@@ -87,9 +87,14 @@ function buildQuadrant({ teams, results }) {
 const quadrants = [cmuQuadrant, cortlandQuadrant, amherstQuadrant, stOlafQuadrant].map(buildQuadrant)
 const rounds = Array.from({ length: 4 }, (_, index) => quadrants.flatMap((quadrant) => quadrant[index]))
 const semifinalists = rounds[3].map((match) => match.names[match.winner])
+const semifinals = [
+  buildMatch(semifinalists.slice(0, 2), '0–1O'),
+  buildMatch(semifinalists.slice(2), '2–1'),
+]
+const finalists = semifinals.map((match) => match.names[match.winner])
 
 export const bracketRounds = [
   ...rounds,
-  [buildMatch(semifinalists.slice(0, 2)), buildMatch(semifinalists.slice(2))],
-  [buildMatch(['Winner, semifinal 2', 'Winner, semifinal 1'])],
+  semifinals,
+  [buildMatch(finalists, '2–1')],
 ]

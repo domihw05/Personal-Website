@@ -2148,8 +2148,51 @@
   content: '';
 }
 
-.soccer-bracket > .soccer-bracket-next::before {
-  background: var(--page-bg);
+.soccer-media {
+  margin-top: clamp(2.75rem, 6vw, 5rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--border-strong);
+}
+
+.soccer-media h3 {
+  margin: 0;
+  font: 500 clamp(1.8rem, 4vw, 3rem)/1.1 var(--display);
+}
+
+.soccer-media-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.4rem;
+}
+
+.soccer-media-video {
+  min-width: 0;
+  background: var(--heading);
+  color: var(--surface-strong);
+}
+
+.soccer-media-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.soccer-media-caption { padding: 1rem 1.25rem; }
+.soccer-media-caption .card-kicker { margin-bottom: 0.45rem; color: #dfbd8e; }
+.soccer-media-caption .section-link { color: inherit; border-bottom-color: #b6ac95; }
+
+.soccer-media-stories h4 { margin: 0 0 0.75rem; }
+.soccer-media-stories ul { margin: 0; padding: 0; list-style: none; }
+.soccer-media-stories li { padding: 0.8rem 0; border-top: 1px solid var(--border-soft); }
+.soccer-media-stories h5 { margin: 0.25rem 0; font-size: 1rem; }
+.soccer-media-stories h5 a { color: var(--heading); }
+.soccer-media-stories li > p:last-child { font-size: 0.88rem; line-height: 1.5; }
+
+@media (max-width: 720px) {
+  .soccer-media-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 .soccer-bracket-round,

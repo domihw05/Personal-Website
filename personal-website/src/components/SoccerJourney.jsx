@@ -1,11 +1,52 @@
 import SoccerFullBracket from './SoccerFullBracket'
 import SoccerMatchGalleries from './SoccerMatchGalleries'
-import { cmuPlayerUrl, cmuScheduleUrls, coachesPollUrl, goalMatches, ncaaBracketUrl, ncaaRun, npiRankingsUrl } from '../data/soccerJourney'
+import { cmuPlayerUrl, cmuScheduleUrls, coachesPollUrl, finalFourCoverage, goalMatches, ncaaBracketUrl, ncaaRun, npiRankingsUrl, semifinalPressConference } from '../data/soccerJourney'
 
 const matchDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
 function MatchDate({ date }) {
   return <time dateTime={date}>{matchDate.format(new Date(`${date}T00:00:00Z`))}</time>
+}
+
+function FinalFourMedia() {
+  const { date, videoId, title } = semifinalPressConference
+
+  return (
+    <section className="soccer-media" aria-labelledby="soccer-media-title">
+      <header className="section-heading">
+        <p className="eyebrow">December 2026</p>
+        <h3 id="soccer-media-title">Final Four coverage</h3>
+      </header>
+      <div className="soccer-media-layout">
+        <div className="soccer-media-video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+            title={title}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+          <div className="soccer-media-caption">
+            <p className="card-kicker">Postgame press conference · <MatchDate date={date} /></p>
+            <p>Coach Bowman, Henry Hawthorn and I spoke after the semifinal.</p>
+            <a className="section-link" href={`https://www.youtube.com/watch?v=${videoId}`}>Watch on YouTube</a>
+          </div>
+        </div>
+        <div className="soccer-media-stories">
+          <h4>Pittsburgh Soccer Now</h4>
+          <ul role="list">
+            {finalFourCoverage.map(({ date, format, title, summary, url }) => (
+              <li key={url}>
+                <p className="card-kicker">{format} · <MatchDate date={date} /></p>
+                <h5><a href={url}>{title} <span aria-hidden="true">↗</span></a></h5>
+                <p>{summary}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 function TournamentRun() {
@@ -17,13 +58,13 @@ function TournamentRun() {
           <h2 id="soccer-tournament-title">Road to the Final Four.</h2>
         </div>
         <p className="soccer-journey-lead">
-          We reached the first national semifinal in Carnegie Mellon men’s soccer history. I headed in the late winner against Lynchburg, then scored again the next day against Bowdoin to help send us to Columbus.
+          I headed in the late winner against Lynchburg, then scored again against Bowdoin to help send us to our first Final Four. In Columbus, we fell 1–0 to SUNY Cortland on a golden goal in overtime. It was a heartbreaking way to end the run, but I’m proud of what we did together.
         </p>
       </header>
 
       <ol className="soccer-bracket" role="list" aria-label="Carnegie Mellon’s path through the NCAA bracket">
-        {ncaaRun.map(({ round, date, opponent, logo, npi, coaches, result, kickoff, location, note, source, coverage }) => (
-          <li key={round} className={result ? undefined : 'soccer-bracket-next'}>
+        {ncaaRun.map(({ round, date, opponent, logo, npi, coaches, result, location, note, source, coverage }) => (
+          <li key={round}>
             <p className="soccer-bracket-round">{round}</p>
             <h3>
               <a href={source}>
@@ -35,7 +76,7 @@ function TournamentRun() {
               <div><dt>NPI</dt><dd>{npi == null ? '—' : `#${npi}`}</dd></div>
               <div><dt>Coaches</dt><dd>{coaches == null ? 'NR' : `#${coaches}`}</dd></div>
             </dl>
-            <p className="soccer-bracket-result">{result ?? kickoff}</p>
+            <p className="soccer-bracket-result">{result}</p>
             <p className="soccer-bracket-date"><MatchDate date={date} />{location && <> · {location}</>}</p>
             {note && (
               <p className="soccer-bracket-note">
@@ -48,13 +89,14 @@ function TournamentRun() {
 
       <div className="soccer-bracket-footer">
         <a className="section-link" href={ncaaBracketUrl}>Full NCAA bracket <span aria-hidden="true">↗</span></a>
-        <p>Bracket snapshot · Nov 23, 2026</p>
+        <p>Final bracket · Dec 6, 2026</p>
       </div>
 
       <p className="soccer-rank-sources">
         Pre-tournament national ranks: <a href={npiRankingsUrl}>NCAA NPI, Nov 8</a> · <a href={coachesPollUrl}>United Soccer Coaches, Nov 10</a>. NR = outside the coaches’ Top 25{ncaaRun.some(({ npi }) => npi == null) ? '; — = NPI rank not verified' : ''}.
       </p>
 
+      <FinalFourMedia />
       <SoccerMatchGalleries matches={ncaaRun} />
       <SoccerFullBracket />
     </section>
