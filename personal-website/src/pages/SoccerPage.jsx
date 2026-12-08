@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import bowdoinHero from '../assets/soccer-matches/bowdoin/EH_08177.jpg'
 import unitedSoccerCoachesShield from '../assets/soccer-awards/united-soccer-coaches-shield.png'
 import SoccerJourney from '../components/SoccerJourney'
+import { postseasonRankings } from '../data/soccerJourney'
 import { soccerAwards, soccerGallery } from '../data/siteContent'
 
 const galleryIntervalMs = 5000
@@ -110,10 +111,10 @@ function SoccerPage() {
     <main className="site-shell page-shell">
       <section className="soccer-panel" aria-labelledby="soccer-title">
         <div className="about-copy">
-          <p className="eyebrow">Carnegie Mellon · No. 8</p>
+          <p className="eyebrow">Carnegie Mellon · No. 8 · Three-time captain</p>
           <h1 className="page-title" id="soccer-title">My soccer career</h1>
           <p className="page-intro">
-            I’ve played in the ECNL and USL League Two and captained Carnegie Mellon for three seasons.
+            I’ve played in the ECNL and USL League Two.
             Here’s a look at my time with the Tartans, from my career goals to our first NCAA Final Four run.
           </p>
           <a className="soccer-honor-badge" href={`#${featuredAward.id}`}>
@@ -135,6 +136,18 @@ function SoccerPage() {
           </div>
           <figcaption>NCAA Elite Eight vs. Bowdoin · November 2026</figcaption>
         </figure>
+      </section>
+
+      <section className="soccer-team-achievement" id="team-achievement" aria-labelledby="soccer-team-achievement-title">
+        <p className="card-kicker">2026 · Team achievement</p>
+        <h2 id="soccer-team-achievement-title">No. {postseasonRankings.coaches.rank} in the final national coaches poll</h2>
+        <p>
+          We climbed from No. 25 to No. {postseasonRankings.coaches.rank} in the United Soccer Coaches poll after reaching our first Final Four. We also finished No. {postseasonRankings.npi.rank} in the NCAA Power Index (NPI).
+        </p>
+        <div className="soccer-award-sources">
+          <a className="section-link" href={postseasonRankings.coaches.url}>Final coaches poll</a>
+          <a className="section-link" href={postseasonRankings.npi.url}>Postseason NCAA NPI</a>
+        </div>
       </section>
 
       <SoccerJourney />

@@ -14,6 +14,10 @@ export const ncaaBracketUrl = 'https://www.ncaa.com/brackets/soccer-men/d3/2026'
 export const cmuPlayerUrl = 'https://athletics.cmu.edu/sports/msoc/2026-27/bios/hoar-weiler_dominic_pjay'
 export const coachesPollUrl = 'https://unitedsoccercoaches.org/rankings/college-rankings/ncaa-diii-men/'
 export const npiRankingsUrl = 'https://stats.ncaa.org/selection_rankings/nitty_gritties/55029'
+export const postseasonRankings = {
+  coaches: { rank: 4, url: coachesPollUrl },
+  npi: { rank: 13, url: 'https://stats.ncaa.org/selection_rankings/nitty_gritties/56250' },
+}
 export const cmuScheduleUrls = {
   2023: 'https://athletics.cmu.edu/sports/msoc/2023-24/schedule',
   2025: 'https://athletics.cmu.edu/sports/msoc/2025-26/schedule',
