@@ -2,7 +2,7 @@ export const letterboxdProfile = 'https://letterboxd.com/domhpdx/'
 export const letterboxdFeedPath = '/feeds/letterboxd.xml'
 
 const namespace = 'https://letterboxd.com'
-const posterPattern = /<img\b[^>]*?\ssrc\s*=\s*["'](https:\/\/a\.ltrbxd\.com\/resized\/film-poster\/[\d/]+\/[\w-]+\.jpg(?:\?v=[\da-f]+)?)["']/i
+const posterPattern = /<img\b[^>]*?\ssrc\s*=\s*["'](https:\/\/a\.ltrbxd\.com\/resized\/(?:film-poster\/(?:\d+\/)+|sm\/upload\/(?:[a-z\d]{2}\/){4})[\w-]+\.jpg(?:\?v=[\da-f]+)?)["']/i
 
 export function filmKey({ title, year }) {
   return `${title.normalize('NFKC').replaceAll('’', "'").toLowerCase()}|${year ?? ''}`

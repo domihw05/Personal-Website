@@ -13,6 +13,17 @@ import unabomber from '../assets/interests/unabomber.jpg'
 import theDink from '../assets/interests/the-dink.jpg'
 import psychologyOfMoney from '../assets/interests/psychology-of-money.jpg'
 import chopWoodCarryWater from '../assets/interests/chop-wood-carry-water.jpg'
+import iAmWatchingYou from '../assets/interests/i-am-watching-you.jpg'
+import theHousemaid from '../assets/interests/the-housemaid.jpg'
+import shutoutPizza from '../assets/interests/shutout-pizza.jpg'
+import unsolved from '../assets/interests/unsolved.jpg'
+import darkMoonShallowSea from '../assets/interests/dark-moon-shallow-sea.jpg'
+import noneOfThisIsTrue from '../assets/interests/none-of-this-is-true.jpg'
+import thursdayMurderClub from '../assets/interests/the-thursday-murder-club.jpg'
+import legacy from '../assets/interests/legacy-james-kerr.jpg'
+import theBodyInTheLibrary from '../assets/interests/the-body-in-the-library.jpg'
+import wakeUpDeadMan from '../assets/interests/wake-up-dead-man.jpg'
+import frankenstein from '../assets/interests/frankenstein-2025.jpg'
 import InterestHighlights from '../components/InterestHighlights'
 import TravelMap from '../components/TravelMap'
 import TeamList from '../components/TeamList'
@@ -22,6 +33,7 @@ import { getTrophyPhoto, trophyPhotoCredits } from '../data/trophyPhotos'
 import library from '../data/interestLibrary.json'
 import { searchInterestEntries } from '../data/interestSearch'
 import { getFilmPosterPath } from '../data/filmPosterIds'
+import { bookCoverSources } from '../data/bookCoverIds'
 import {
   letterboxdFeedPath,
   letterboxdProfile,
@@ -30,6 +42,7 @@ import {
 } from '../data/letterboxd'
 
 const shelfPreviewCount = 3
+const catalogBatchSize = 24
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 const rankingPosters = {
   'The Odyssey|2026': odyssey,
@@ -41,6 +54,8 @@ const rankingPosters = {
   'The Green Mile|1999': greenMile,
   'Unabomber|2026': unabomber,
   'The Dink|2026': theDink,
+  'Wake Up Dead Man|2025': wakeUpDeadMan,
+  'Frankenstein|2025': frankenstein,
 }
 const bookCovers = {
   'The Ghostwriter|Julie Clark': ghostwriter,
@@ -48,21 +63,43 @@ const bookCovers = {
   'The Last Devil to Die|Richard Osman': lastDevil,
   'The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness|Morgan Housel': psychologyOfMoney,
   'Chop Wood Carry Water: How to Fall In Love With the Process of Becoming Great|Joshua Medcalf': chopWoodCarryWater,
+  'I Am Watching You|Teresa Driscoll': iAmWatchingYou,
+  'The Housemaid|Freida McFadden': theHousemaid,
+  'Soccer iQ Presents Shutout Pizza: Smarter Soccer Defending for Players and Coaches|Dan Blank': shutoutPizza,
+  'Unsolved|David Ellis, James Patterson': unsolved,
+  'Dark Moon, Shallow Sea|David R. Slayton': darkMoonShallowSea,
+  'None of This Is True|Lisa Jewell': noneOfThisIsTrue,
+  'The Thursday Murder Club|Richard Osman': thursdayMurderClub,
+  'Legacy: What the All Blacks Can Teach Us About the Business of Life|James Kerr': legacy,
+  'The Body in the Library|Agatha Christie': theBodyInTheLibrary,
 }
 
-function filmPoster(film) {
-  return rankingPosters[`${film.title}|${film.year}`] ?? film.posterUrl ?? getFilmPosterPath(film)
+function filmPosterSources(film) {
+  const manual = rankingPosters[`${film.title}|${film.year}`]
+  if (manual) return [manual, null]
+  const lookup = getFilmPosterPath(film)
+  return [film.posterUrl ?? lookup, film.posterUrl ? lookup : null]
 }
 
-function bookCover(book) {
-  const image = bookCovers[`${book.title}|${book.author}`]
-  if (image) return image
-  if (!/^(?:97[89]\d{10}|\d{9}[\dX])$/.test(book.isbn ?? '')) return null
-  return `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`
+function CoverImage({ image, fallback, width, height }) {
+  if (!image) return null
+  return (
+    <img key={image} src={image} alt="" width={width} height={height} loading="lazy" decoding="async"
+      referrerPolicy="no-referrer" onError={({ currentTarget }) => {
+        if (fallback && currentTarget.getAttribute('src') !== fallback) {
+          currentTarget.src = fallback
+        } else {
+          currentTarget.hidden = true
+        }
+      }} />
+  )
 }
 
 function EntryArtwork({ entry, isBook }) {
-  const image = isBook ? bookCover(entry) : filmPoster(entry)
+  const manualBookCover = isBook && bookCovers[`${entry.title}|${entry.author}`]
+  const [image, fallback] = isBook
+    ? (manualBookCover ? [manualBookCover, null] : bookCoverSources(entry))
+    : filmPosterSources(entry)
 
   return (
     <span className="interest-entry-art" aria-hidden="true">
@@ -71,10 +108,7 @@ function EntryArtwork({ entry, isBook }) {
           ? <path d="M5 5.5a2 2 0 0 1 2-2h12v17H7a2 2 0 0 1-2-2zm0 12.5a2 2 0 0 1 2-2h12M9 8h6m-6 3h6" />
           : <path d="M3.5 4.5h17v15h-17zm4 0v15m9-15v15m-13-10h4m9 0h4m-17 5h4m9 0h4" />}
       </svg>
-      {image && (
-        <img key={image} src={image} alt="" width="48" height="72" loading="lazy" decoding="async"
-          referrerPolicy="no-referrer" onError={(event) => { event.currentTarget.hidden = true }} />
-      )}
+      <CoverImage image={image} fallback={fallback} width={48} height={72} />
     </span>
   )
 }
@@ -133,7 +167,7 @@ function InterestEntry({ entry, isBook }) {
 }
 
 function RankedFilm({ film, rank }) {
-  const poster = filmPoster(film)
+  const [poster, fallback] = filmPosterSources(film)
 
   return (
     <li className="interest-ranking-row">
@@ -143,19 +177,7 @@ function RankedFilm({ film, rank }) {
           <rect x="3" y="4" width="14" height="12" rx="1" />
           <path d="M7 4v12m6-12v12M3 8h4m-4 4h4m6-4h4m-4 4h4" />
         </svg>
-        {poster && (
-          <img
-            key={poster}
-            src={poster}
-            alt=""
-            width="40"
-            height="60"
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={(event) => { event.currentTarget.hidden = true }}
-          />
-        )}
+        <CoverImage image={poster} fallback={fallback} width={40} height={60} />
       </span>
       <p className="interest-ranking-film">
         {film.url ? <a href={film.url}>{film.title}</a> : film.title}
@@ -191,15 +213,42 @@ function AnnualFilmRanking({ films }) {
 
 function InterestCatalog({ id, title, entries }) {
   const dialog = useRef(null)
+  const scrollArea = useRef(null)
+  const moreButton = useRef(null)
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [limit, setLimit] = useState(catalogBatchSize)
   const isBook = id === 'books'
-  const visible = open ? searchInterestEntries(entries, query) ?? entries : []
+  const matches = useMemo(() => open ? searchInterestEntries(entries, query) ?? entries : [], [entries, open, query])
+  const visible = matches.slice(0, limit)
+  const hasMore = limit < matches.length
+
+  useEffect(() => {
+    if (!hasMore || !scrollArea.current || !moreButton.current || typeof IntersectionObserver === 'undefined') return
+    let observing = true
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!observing || !entry?.isIntersecting || entry.target.matches(':focus')) return
+      observer.disconnect()
+      setLimit((current) => Math.max(current, limit + catalogBatchSize))
+    }, { root: scrollArea.current, rootMargin: '0px 0px 160px' })
+    observer.observe(moreButton.current)
+    return () => {
+      observing = false
+      observer.disconnect()
+    }
+  }, [hasMore, limit, query])
 
   function openCatalog() {
     setQuery('')
+    setLimit(catalogBatchSize)
     dialog.current.showModal()
     setOpen(true)
+  }
+
+  function searchCatalog(event) {
+    setQuery(event.target.value)
+    setLimit(catalogBatchSize)
+    if (scrollArea.current) scrollArea.current.scrollTop = 0
   }
 
   return (
@@ -220,16 +269,16 @@ function InterestCatalog({ id, title, entries }) {
           </button>
         </header>
         {open && (
-          <div className="interest-catalog-body">
+          <div className="interest-catalog-body" ref={scrollArea}>
             <div className="interest-search interest-catalog-search">
               <label htmlFor={`${id}-catalog-search`}>Find a {isBook ? 'book' : 'film'}</label>
               <input id={`${id}-catalog-search`} type="search"
                 placeholder={isBook ? 'Title or author' : 'Title or release year'}
-                value={query} onChange={(event) => setQuery(event.target.value)}
+                value={query} onChange={searchCatalog}
                 aria-controls={`${id}-catalog-grid`} />
             </div>
             <p className="interest-search-status" role="status">
-              {visible.length === 0 ? `No matching ${id}.` : `${visible.length} of ${entries.length} ${id}`}
+              {matches.length === 0 ? `No matching ${id}.` : `${matches.length} of ${entries.length} ${id}`}
             </p>
             <ul className="interest-catalog-grid" id={`${id}-catalog-grid`} role="list">
               {visible.map((entry, index) => (
@@ -243,6 +292,13 @@ function InterestCatalog({ id, title, entries }) {
                 </li>
               ))}
             </ul>
+            {hasMore && (
+              <button ref={moreButton} className="interest-catalog-open" type="button"
+                aria-controls={`${id}-catalog-grid`}
+                onClick={() => setLimit((current) => current + catalogBatchSize)}>
+                Load more {id}
+              </button>
+            )}
           </div>
         )}
       </dialog>

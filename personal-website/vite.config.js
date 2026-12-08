@@ -7,6 +7,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
+      // Vite doesn't run Vercel functions. Reuse the public poster endpoint in local previews.
+      '/api/film-poster': {
+        target: 'https://dominichoarweiler.com',
+        changeOrigin: true,
+      },
       [letterboxdFeedPath]: {
         target: new URL(letterboxdProfile).origin,
         changeOrigin: true,
