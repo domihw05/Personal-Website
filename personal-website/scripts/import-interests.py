@@ -4,6 +4,7 @@ import argparse
 import csv
 import io
 import json
+import re
 import unicodedata
 from datetime import date
 from pathlib import Path
@@ -65,6 +66,18 @@ def load_films(path):
     return list(films.values())
 
 
+def book_isbn(value):
+    isbn = re.sub(r"[\s'\-]", "", value or "").upper()
+    if re.fullmatch(r"\d{9}[\dX]", isbn, flags=re.ASCII):
+        digits = [10 if digit == "X" else int(digit) for digit in isbn]
+        if sum((10 - index) * digit for index, digit in enumerate(digits)) % 11 == 0:
+            return isbn
+    if re.fullmatch(r"97[89]\d{10}", isbn, flags=re.ASCII):
+        if sum((1 if index % 2 == 0 else 3) * int(digit) for index, digit in enumerate(isbn)) % 10 == 0:
+            return isbn
+    return None
+
+
 def load_books(path):
     with path.open(encoding="utf-8-sig", newline="") as source:
         return [
@@ -73,6 +86,7 @@ def load_books(path):
                 "author": row["Authors"].strip(),
                 "rating": rating(row["Star Rating"]),
                 "finishedOn": iso_date(row["Last Date Read"]),
+                "isbn": book_isbn(row.get("ISBN/UID")),
             }
             for row in csv.DictReader(source)
             if row["Read Status"].strip().lower() == "read"

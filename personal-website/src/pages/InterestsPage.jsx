@@ -1,9 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import odyssey from '../assets/interests/odyssey.jpg'
 import projectHailMary from '../assets/interests/project-hail-mary.jpg'
 import trialOfTheChicago7 from '../assets/interests/trial-of-the-chicago-7.jpg'
 import bicycleThieves from '../assets/interests/bicycle-thieves.jpg'
 import spiderManBrandNewDay from '../assets/interests/spider-man-brand-new-day.jpg'
+import interstellar from '../assets/interests/interstellar.jpg'
+import greenMile from '../assets/interests/green-mile.jpg'
+import ghostwriter from '../assets/interests/ghostwriter.jpg'
+import flickerInTheDark from '../assets/interests/flicker-in-the-dark.jpg'
+import lastDevil from '../assets/interests/last-devil.jpg'
+import unabomber from '../assets/interests/unabomber.jpg'
+import theDink from '../assets/interests/the-dink.jpg'
+import psychologyOfMoney from '../assets/interests/psychology-of-money.jpg'
+import chopWoodCarryWater from '../assets/interests/chop-wood-carry-water.jpg'
 import InterestHighlights from '../components/InterestHighlights'
 import TravelMap from '../components/TravelMap'
 import TeamList from '../components/TeamList'
@@ -11,6 +20,8 @@ import { sportsInterests } from '../data/siteContent'
 import { sportsHonours } from '../data/sportsHonours'
 import { getTrophyPhoto, trophyPhotoCredits } from '../data/trophyPhotos'
 import library from '../data/interestLibrary.json'
+import { searchInterestEntries } from '../data/interestSearch'
+import { getFilmPosterPath } from '../data/filmPosterIds'
 import {
   letterboxdFeedPath,
   letterboxdProfile,
@@ -18,7 +29,7 @@ import {
   parseLetterboxdFeed,
 } from '../data/letterboxd'
 
-const pageSize = 6
+const shelfPreviewCount = 3
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 const rankingPosters = {
   'The Odyssey|2026': odyssey,
@@ -26,6 +37,46 @@ const rankingPosters = {
   'The Trial of the Chicago 7|2020': trialOfTheChicago7,
   'Bicycle Thieves|1948': bicycleThieves,
   'Spider-Man: Brand New Day|2026': spiderManBrandNewDay,
+  'Interstellar|2014': interstellar,
+  'The Green Mile|1999': greenMile,
+  'Unabomber|2026': unabomber,
+  'The Dink|2026': theDink,
+}
+const bookCovers = {
+  'The Ghostwriter|Julie Clark': ghostwriter,
+  'A Flicker in the Dark|Stacy Willingham': flickerInTheDark,
+  'The Last Devil to Die|Richard Osman': lastDevil,
+  'The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness|Morgan Housel': psychologyOfMoney,
+  'Chop Wood Carry Water: How to Fall In Love With the Process of Becoming Great|Joshua Medcalf': chopWoodCarryWater,
+}
+
+function filmPoster(film) {
+  return rankingPosters[`${film.title}|${film.year}`] ?? film.posterUrl ?? getFilmPosterPath(film)
+}
+
+function bookCover(book) {
+  const image = bookCovers[`${book.title}|${book.author}`]
+  if (image) return image
+  if (!/^(?:97[89]\d{10}|\d{9}[\dX])$/.test(book.isbn ?? '')) return null
+  return `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`
+}
+
+function EntryArtwork({ entry, isBook }) {
+  const image = isBook ? bookCover(entry) : filmPoster(entry)
+
+  return (
+    <span className="interest-entry-art" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3">
+        {isBook
+          ? <path d="M5 5.5a2 2 0 0 1 2-2h12v17H7a2 2 0 0 1-2-2zm0 12.5a2 2 0 0 1 2-2h12M9 8h6m-6 3h6" />
+          : <path d="M3.5 4.5h17v15h-17zm4 0v15m9-15v15m-13-10h4m9 0h4m-17 5h4m9 0h4" />}
+      </svg>
+      {image && (
+        <img key={image} src={image} alt="" width="48" height="72" loading="lazy" decoding="async"
+          referrerPolicy="no-referrer" onError={(event) => { event.currentTarget.hidden = true }} />
+      )}
+    </span>
+  )
 }
 
 function entryDate({ watchedOn, ratedOn, finishedOn }) {
@@ -54,11 +105,12 @@ function EntryRating({ rating }) {
   )
 }
 
-function InterestEntry({ entry }) {
+function InterestEntry({ entry, isBook }) {
   const date = entryDate(entry)
 
   return (
-    <li>
+    <li className="interest-entry-with-art">
+      <EntryArtwork entry={entry} isBook={isBook} />
       <div className="interest-entry-main">
         <p className="interest-entry-title">
           {entry.url ? <a href={entry.url}>{entry.title}</a> : entry.title}
@@ -81,7 +133,7 @@ function InterestEntry({ entry }) {
 }
 
 function RankedFilm({ film, rank }) {
-  const poster = rankingPosters[`${film.title}|${film.year}`] ?? film.posterUrl
+  const poster = filmPoster(film)
 
   return (
     <li className="interest-ranking-row">
@@ -137,33 +189,111 @@ function AnnualFilmRanking({ films }) {
   )
 }
 
-function InterestShelf({ id, title, entries, sort, source }) {
-  const [visibleCount, setVisibleCount] = useState(pageSize)
-  const sorted = [...entries].sort(sort === 'rating' ? compareRatings : compareRecency)
+function InterestCatalog({ id, title, entries }) {
+  const dialog = useRef(null)
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const isBook = id === 'books'
+  const visible = open ? searchInterestEntries(entries, query) ?? entries : []
+
+  function openCatalog() {
+    setQuery('')
+    dialog.current.showModal()
+    setOpen(true)
+  }
+
+  return (
+    <>
+      <button className="interest-catalog-open" type="button" aria-haspopup="dialog"
+        aria-controls={`${id}-catalog`} onClick={openCatalog}>
+        See all {id} <span aria-hidden="true">↗</span>
+      </button>
+      <dialog ref={dialog} id={`${id}-catalog`} className="interest-catalog"
+        aria-labelledby={`${id}-catalog-title`} onClose={() => setOpen(false)}>
+        <header className="interest-catalog-header">
+          <div>
+            <p className="eyebrow">Full log</p>
+            <h2 id={`${id}-catalog-title`}>{title}</h2>
+          </div>
+          <button className="interest-catalog-close" type="button" onClick={() => dialog.current.close()}>
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        {open && (
+          <div className="interest-catalog-body">
+            <div className="interest-search interest-catalog-search">
+              <label htmlFor={`${id}-catalog-search`}>Find a {isBook ? 'book' : 'film'}</label>
+              <input id={`${id}-catalog-search`} type="search"
+                placeholder={isBook ? 'Title or author' : 'Title or release year'}
+                value={query} onChange={(event) => setQuery(event.target.value)}
+                aria-controls={`${id}-catalog-grid`} />
+            </div>
+            <p className="interest-search-status" role="status">
+              {visible.length === 0 ? `No matching ${id}.` : `${visible.length} of ${entries.length} ${id}`}
+            </p>
+            <ul className="interest-catalog-grid" id={`${id}-catalog-grid`} role="list">
+              {visible.map((entry, index) => (
+                <li key={`${entry.title}-${entry.year ?? entry.author}-${index}`}>
+                  <EntryArtwork entry={entry} isBook={isBook} />
+                  <p className="interest-entry-title">
+                    {entry.url ? <a href={entry.url}>{entry.title}</a> : entry.title}
+                  </p>
+                  <p className="interest-catalog-meta">{isBook ? entry.author : entry.year}</p>
+                  <EntryRating rating={entry.rating} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </dialog>
+    </>
+  )
+}
+
+function InterestShelf({ id, title, entries, source }) {
+  const [query, setQuery] = useState('')
+  const sorted = useMemo(() => [...entries].sort(compareRecency), [entries])
+  const matches = searchInterestEntries(sorted, query)
+  const visible = matches ?? sorted.slice(0, shelfPreviewCount)
 
   return (
     <section className="interest-shelf" aria-labelledby={`${id}-title`}>
       <header className="interest-shelf-header">
         <div>
           <h2 id={`${id}-title`}>{title}</h2>
-          <p>{sorted.length} logged</p>
+          <p>{entries.length} logged</p>
         </div>
         {source}
       </header>
 
-      {sorted.length ? (
-        <ul className="interest-entries">
-          {sorted.slice(0, visibleCount).map((entry, index) => (
-            <InterestEntry key={`${entry.title}-${entry.year ?? entry.author}-${index}`} entry={entry} />
-          ))}
-        </ul>
-      ) : <p className="interest-empty">No matching {id}.</p>}
+      <div className="interest-search">
+        <label htmlFor={`${id}-search`}>Search all {id}</label>
+        <input
+          id={`${id}-search`}
+          type="search"
+          placeholder={id === 'books' ? 'Title or author' : 'Title or release year'}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          aria-controls={`${id}-results`}
+        />
+      </div>
 
-      {visibleCount < sorted.length && (
-        <button className="interest-more" type="button" onClick={() => setVisibleCount((count) => count + pageSize)}>
-          Show more {id}
-        </button>
-      )}
+      <div id={`${id}-results`}>
+        <p className="interest-search-status" role="status">
+          {matches === null
+            ? (visible.length ? `Showing ${visible.length} most recent` : `No ${id} logged yet`)
+            : (matches.length ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}` : `No matching ${id}. Try another search.`)}
+        </p>
+        {visible.length > 0 && (
+          <ul className="interest-entries">
+            {visible.map((entry, index) => (
+              <InterestEntry key={`${entry.title}-${entry.year ?? entry.author}-${index}`}
+                entry={entry} isBook={id === 'books'} />
+            ))}
+          </ul>
+        )}
+      </div>
+      {entries.length > 0 && <InterestCatalog id={id} title={title} entries={sorted} />}
     </section>
   )
 }
@@ -256,7 +386,6 @@ function SportsInterests() {
 
 export default function InterestsPage() {
   const [films, setFilms] = useState(library.films)
-  const [sort, setSort] = useState('rating')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -296,29 +425,17 @@ export default function InterestsPage() {
       <AnnualFilmRanking films={films} />
 
       <section id="interest-library" className="interest-library" aria-label="Full film and book log" tabIndex={-1}>
-        <div className="interest-toolbar">
-          <label htmlFor="interest-sort">Sort by</label>
-          <select id="interest-sort" value={sort} onChange={(event) => setSort(event.target.value)}>
-            <option value="rating">Highest rated</option>
-            <option value="recent">Most recent</option>
-          </select>
-        </div>
-
         <div className="interest-shelves">
           <InterestShelf
-            key={`films-${sort}`}
             id="films"
             title="Films"
             entries={films}
-            sort={sort}
             source={<a className="interest-source" href={letterboxdProfile}>Letterboxd <span aria-hidden="true">↗</span></a>}
           />
           <InterestShelf
-            key={`books-${sort}`}
             id="books"
             title="Books"
             entries={library.books}
-            sort={sort}
             source={
               <p className="interest-source">
                 StoryGraph
@@ -327,6 +444,16 @@ export default function InterestsPage() {
             }
           />
         </div>
+        <p className="interest-poster-credit">
+          <a href="https://www.themoviedb.org">
+            <img src="/tmdb-logo.svg" alt="The Movie Database" width="34" height="24" />
+          </a>
+          This product uses the TMDB API but is not endorsed or certified by TMDB.
+          <a href="https://commons.wikimedia.org/wiki/File:Tmdb.new.logo.svg">Logo credit</a>
+        </p>
+        <p className="interest-poster-credit">
+          <span>Additional book covers from <a href="https://openlibrary.org/">Open Library</a>.</span>
+        </p>
       </section>
       <TravelMap />
       <SportsInterests />

@@ -4,7 +4,7 @@ export const letterboxdFeedPath = '/feeds/letterboxd.xml'
 const namespace = 'https://letterboxd.com'
 const posterPattern = /<img\b[^>]*?\ssrc\s*=\s*["'](https:\/\/a\.ltrbxd\.com\/resized\/film-poster\/[\d/]+\/[\w-]+\.jpg(?:\?v=[\da-f]+)?)["']/i
 
-function filmKey({ title, year }) {
+export function filmKey({ title, year }) {
   return `${title.normalize('NFKC').replaceAll('’', "'").toLowerCase()}|${year ?? ''}`
 }
 

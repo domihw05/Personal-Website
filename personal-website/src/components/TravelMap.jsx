@@ -10,6 +10,7 @@ const places = travelRegions.flatMap(region => region.places)
 const offsets = {
   'Vancouver, BC, Canada': [-13, -4],
   'Seattle, WA': [10, 1],
+  'Leavenworth, WA': [4, -13],
   'Vancouver, WA': [14, -5],
   'Portland, OR': [-14, 4],
   'Denver, CO': [-9, -4],
@@ -28,7 +29,7 @@ const markersByView = Object.fromEntries(Object.keys(basemaps).map(view => [
     .map(([name, lon, lat, , starred]) => {
       const [x, y] = mapPoint(view, lon, lat)
       const [dx, dy] = view === 'World' ? [0, 0] : offsets[name] ?? [0, 0]
-      return { name, starred, x, y, dx, dy }
+      return { name, starred, lon, lat, x, y, dx, dy }
     }),
 ]))
 
@@ -36,6 +37,10 @@ const position = ({ x, y, dx, dy }) => ({
   left: `${(x + dx) / width * 100}%`,
   top: `${(y + dy) / height * 100}%`,
 })
+
+function coordinates({ lat, lon }) {
+  return `${Math.abs(lat).toFixed(2)}°${lat < 0 ? 'S' : 'N'} · ${Math.abs(lon).toFixed(2)}°${lon < 0 ? 'W' : 'E'}`
+}
 
 // Keep the overview legible without hiding the locations on the map.
 const worldRegions = [
@@ -81,6 +86,7 @@ export default function TravelMap() {
       </header>
       <figure className="travel-map">
         <div className="travel-toolbar">
+          <span className="travel-atlas-label">Travel atlas</span>
           <div className="travel-map-controls" role="group" aria-label="Travel map view">
             {Object.keys(basemaps).map(option => (
               <button type="button" key={option} ref={node => { viewButtons.current[option] = node }} aria-pressed={view === option} onClick={() => showView(option)}>
@@ -99,6 +105,15 @@ export default function TravelMap() {
           onKeyDown={event => { if (event.key === 'Escape') showView(view) }}
         >
           <img className="travel-map-base" src={basemaps[view]} width={width} height={height} alt="" decoding="async" loading="lazy" />
+          {view === 'World' && (
+            <svg className="travel-compass" viewBox="0 0 48 58" aria-hidden="true">
+              <text x="24" y="10" textAnchor="middle">N</text>
+              <circle cx="24" cy="34" r="13" fill="none" stroke="currentColor" />
+              <path d="M6 34h36M24 17v34" fill="none" stroke="currentColor" />
+              <path d="m24 18 4 16-4 16-4-16z" fill="var(--atlas-panel)" stroke="currentColor" />
+              <path d="m24 18 4 16h-8z" fill="currentColor" />
+            </svg>
+          )}
           <svg className="travel-map-leaders" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
             {(view === 'World' ? worldRegions : markers.filter(({ dx, dy }) => dx || dy)).map(({ name, x, y, dx, dy }) => (
               <line key={name} x1={x} y1={y} x2={x + dx} y2={y + dy} />
@@ -138,6 +153,7 @@ export default function TravelMap() {
                 {active?.name === marker.name && (
                   <span className="travel-tooltip" data-align={marker.x > width * 0.73 ? 'right' : marker.x < width * 0.27 ? 'left' : 'center'} data-below={marker.y < height * 0.18} aria-hidden="true">
                     {marker.starred ? `${marker.name} · Home city` : marker.name}
+                    <span className="travel-coordinates">{coordinates(marker)}</span>
                   </span>
                 )}
               </button>
@@ -146,7 +162,8 @@ export default function TravelMap() {
         </div>
         <figcaption>
           <span aria-live="polite">{selected ?? 'Hover or tap a pin to see the city.'}</span>
-          <span className="travel-legend"><span aria-hidden="true">★</span> Home cities</span>
+          <span className="travel-legend"><span className="travel-marker-dot" aria-hidden="true" /> Visited</span>
+          <span className="travel-legend"><span className="travel-legend-star" aria-hidden="true">★</span> Home cities</span>
           <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>
         </figcaption>
       </figure>

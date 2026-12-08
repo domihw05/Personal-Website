@@ -10,6 +10,8 @@ export const travelRegions = [
       ['Cabo San Lucas, Mexico', -109.92, 22.89, 'Mexico'],
       ['Portland, OR', -122.68, 45.52, null, true],
       ['Seattle, WA', -122.33, 47.61],
+      ['Leavenworth, WA', -120.66, 47.60],
+      ['Spokane, WA', -117.43, 47.66],
       ['San Francisco, CA', -122.42, 37.77],
       ['Los Angeles, CA', -118.24, 34.05],
       ['San Diego, CA', -117.16, 32.72],
