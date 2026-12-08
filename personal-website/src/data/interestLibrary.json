@@ -2079,247 +2079,288 @@
       "title": "Killer Chef",
       "author": "Jeffrey J. Keyes, James Patterson",
       "rating": 3.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9781786530509"
     },
     {
       "title": "The Captain Class: The Hidden Force that Creates the World's Greatest Teams",
       "author": "Sam Walker",
       "rating": 3.5,
-      "finishedOn": "2025-08-26"
+      "finishedOn": "2025-08-26",
+      "isbn": null
     },
     {
       "title": "Funny Story",
       "author": "Emily Henry",
       "rating": 3.75,
-      "finishedOn": "2025-08-08"
+      "finishedOn": "2025-08-08",
+      "isbn": "9780593441282"
     },
     {
       "title": "The Ghostwriter",
       "author": "Julie Clark",
       "rating": 5.0,
-      "finishedOn": "2026-09-03"
+      "finishedOn": "2026-09-03",
+      "isbn": "9781464221286"
     },
     {
       "title": "The Children of Jocasta",
       "author": "Natalie Haynes",
       "rating": 4.0,
-      "finishedOn": "2024-12-24"
+      "finishedOn": "2024-12-24",
+      "isbn": "9781509836161"
     },
     {
       "title": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
       "author": "Morgan Housel",
       "rating": 2.75,
-      "finishedOn": "2026-09-15"
+      "finishedOn": "2026-09-15",
+      "isbn": "9780857197689"
     },
     {
       "title": "I Am Watching You",
       "author": "Teresa Driscoll",
       "rating": 4.0,
-      "finishedOn": "2024-01-15"
+      "finishedOn": "2024-01-15",
+      "isbn": "9781542096591"
     },
     {
       "title": "The Song of Achilles",
       "author": "Madeline Miller",
       "rating": 4.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": null
     },
     {
       "title": "Alex Cross, Run",
       "author": "James Patterson",
       "rating": 4.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9780316097529"
     },
     {
       "title": "A Flicker in the Dark",
       "author": "Stacy Willingham",
       "rating": 5.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9781250803825"
     },
     {
       "title": "Murder at the Vicarage",
       "author": "Agatha Christie",
       "rating": 3.75,
-      "finishedOn": "2025-05-18"
+      "finishedOn": "2025-05-18",
+      "isbn": "9781579126254"
     },
     {
       "title": "The Housemaid",
       "author": "Freida McFadden",
       "rating": 5.0,
-      "finishedOn": "2024-09-02"
+      "finishedOn": "2024-09-02",
+      "isbn": "9781803144375"
     },
     {
       "title": "Think Again: The Power of Knowing What You Don't Know",
       "author": "Adam Grant",
       "rating": 4.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9781984878106"
     },
     {
       "title": "Harry Potter and the Goblet of Fire",
       "author": "J.K. Rowling",
       "rating": 5.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9780439139595"
     },
     {
       "title": "A Court of Thorns and Roses",
       "author": "Sarah J. Maas",
       "rating": 4.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9781635575569"
     },
     {
       "title": "Chop Wood Carry Water: How to Fall In Love With the Process of Becoming Great",
       "author": "Joshua Medcalf",
       "rating": 4.0,
-      "finishedOn": "2026-08-24"
+      "finishedOn": "2026-08-24",
+      "isbn": null
     },
     {
       "title": "Magpie Murders",
       "author": "Anthony Horowitz",
       "rating": 5.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9780062645227"
     },
     {
       "title": "Soccer iQ Presents Shutout Pizza: Smarter Soccer Defending for Players and Coaches",
       "author": "Dan Blank",
       "rating": 4.0,
-      "finishedOn": "2024-02-08"
+      "finishedOn": "2024-02-08",
+      "isbn": "9780989697767"
     },
     {
       "title": "Mythos: The Greek Myths Retold",
       "author": "Stephen Fry",
       "rating": 3.75,
-      "finishedOn": "2026-08-14"
+      "finishedOn": "2026-08-14",
+      "isbn": "9780718188726"
     },
     {
       "title": "Make Your Bed: Little Things That Can Change Your Life...and Maybe the World",
       "author": "William H. McRaven",
       "rating": 5.0,
-      "finishedOn": "2024-06-08"
+      "finishedOn": "2024-06-08",
+      "isbn": null
     },
     {
       "title": "The Captain Class: The Hidden Force that Creates the World's Greatest Teams",
       "author": "Sam Walker",
       "rating": null,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9780812997194"
     },
     {
       "title": "The Man Who Died Twice",
       "author": "Richard Osman",
       "rating": 4.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9780241988251"
     },
     {
       "title": "Legacy: What the All Blacks Can Teach Us About the Business of Life",
       "author": "James Kerr",
       "rating": 4.0,
-      "finishedOn": "2024-07-25"
+      "finishedOn": "2024-07-25",
+      "isbn": null
     },
     {
       "title": "Unsolved",
       "author": "David Ellis, James Patterson",
       "rating": 5.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9781549125270"
     },
     {
       "title": "The Word Is Murder",
       "author": "Anthony Horowitz",
       "rating": 3.0,
-      "finishedOn": "2023-12-15"
+      "finishedOn": "2023-12-15",
+      "isbn": "9780062676788"
     },
     {
       "title": "We Solve Murders",
       "author": "Richard Osman",
       "rating": 4.0,
-      "finishedOn": "2025-03-09"
+      "finishedOn": "2025-03-09",
+      "isbn": "9780241608371"
     },
     {
       "title": "Ikigai: The Japanese Secret to a Long and Happy Life, The Little Book of Hygge, Lagom: The Swedish Art of Balanced Living",
       "author": "Meik Wiking, Francesc Miralles, Héctor García, Linnea Dunne",
       "rating": 4.0,
-      "finishedOn": "2024-06-08"
+      "finishedOn": "2024-06-08",
+      "isbn": "9789123672608"
     },
     {
       "title": "Greenlights",
       "author": "Matthew McConaughey",
       "rating": 3.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9780593139134"
     },
     {
       "title": "The Secret of Secrets",
       "author": "Dan Brown",
       "rating": 3.75,
-      "finishedOn": "2026-07-19"
+      "finishedOn": "2026-07-19",
+      "isbn": "9780385546898"
     },
     {
       "title": "Circe",
       "author": "Madeline Miller",
       "rating": 3.75,
-      "finishedOn": "2026-02-09"
+      "finishedOn": "2026-02-09",
+      "isbn": "9780316556347"
     },
     {
       "title": "None of This Is True",
       "author": "Lisa Jewell",
       "rating": 5.0,
-      "finishedOn": "2024-02-18"
+      "finishedOn": "2024-02-18",
+      "isbn": "9781982179007"
     },
     {
       "title": "Escape",
       "author": "James Patterson",
       "rating": 4.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9780316499446"
     },
     {
       "title": "Harry Potter and the Prisoner of Azkaban",
       "author": "J.K. Rowling",
       "rating": 5.0,
-      "finishedOn": "2024-02-07"
+      "finishedOn": "2024-02-07",
+      "isbn": "9780439136365"
     },
     {
       "title": "Red Queen",
       "author": "Juan Gómez-Jurado",
       "rating": 4.0,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9781250853677"
     },
     {
       "title": "Then She Was Gone",
       "author": "Lisa Jewell",
       "rating": null,
-      "finishedOn": null
+      "finishedOn": null,
+      "isbn": "9781501154645"
     },
     {
       "title": "The Body in the Library",
       "author": "Agatha Christie",
       "rating": 3.25,
-      "finishedOn": "2025-06-24"
+      "finishedOn": "2025-06-24",
+      "isbn": "9781579126261"
     },
     {
       "title": "Dark Moon, Shallow Sea",
       "author": "David R. Slayton",
       "rating": 3.0,
-      "finishedOn": "2024-06-03"
+      "finishedOn": "2024-06-03",
+      "isbn": "9798200966769"
     },
     {
       "title": "The Bullet That Missed",
       "author": "Richard Osman",
       "rating": 4.0,
-      "finishedOn": "2024-06-30"
+      "finishedOn": "2024-06-30",
+      "isbn": "9780241512425"
     },
     {
       "title": "The Last Devil to Die",
       "author": "Richard Osman",
       "rating": 5.0,
-      "finishedOn": "2024-07-25"
+      "finishedOn": "2024-07-25",
+      "isbn": "9780241512449"
     },
     {
       "title": "The Thursday Murder Club",
       "author": "Richard Osman",
       "rating": 5.0,
-      "finishedOn": "2024-01-08"
+      "finishedOn": "2024-01-08",
+      "isbn": "9781472629210"
     },
     {
       "title": "Shoe Dog",
       "author": "Phil Knight",
       "rating": 5.0,
-      "finishedOn": "2023-07-25"
+      "finishedOn": "2023-07-25",
+      "isbn": "9781501135910"
     }
   ]
 }

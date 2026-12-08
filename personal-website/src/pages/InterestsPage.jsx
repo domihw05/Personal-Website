@@ -54,8 +54,15 @@ function filmPoster(film) {
   return rankingPosters[`${film.title}|${film.year}`] ?? film.posterUrl ?? getFilmPosterPath(film)
 }
 
+function bookCover(book) {
+  const image = bookCovers[`${book.title}|${book.author}`]
+  if (image) return image
+  if (!/^(?:97[89]\d{10}|\d{9}[\dX])$/.test(book.isbn ?? '')) return null
+  return `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`
+}
+
 function EntryArtwork({ entry, isBook }) {
-  const image = isBook ? bookCovers[`${entry.title}|${entry.author}`] : filmPoster(entry)
+  const image = isBook ? bookCover(entry) : filmPoster(entry)
 
   return (
     <span className="interest-entry-art" aria-hidden="true">
@@ -443,6 +450,9 @@ export default function InterestsPage() {
           </a>
           This product uses the TMDB API but is not endorsed or certified by TMDB.
           <a href="https://commons.wikimedia.org/wiki/File:Tmdb.new.logo.svg">Logo credit</a>
+        </p>
+        <p className="interest-poster-credit">
+          <span>Additional book covers from <a href="https://openlibrary.org/">Open Library</a>.</span>
         </p>
       </section>
       <TravelMap />

@@ -1950,6 +1950,10 @@
   object-fit: contain;
 }
 
+.interest-poster-credit + .interest-poster-credit {
+  margin-top: 0.4rem;
+}
+
 .interest-entry-title {
   color: var(--heading);
   font-size: 1rem;
