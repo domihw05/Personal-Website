@@ -238,10 +238,20 @@ export const soccerAwards = [
     title: 'United Soccer Coaches All American',
     years: '2026',
     distinction: 'NCAA Division III · Fourth Team',
-    description: 'Selected as a midfielder on the 2026 United Soccer Coaches NCAA Division III Men’s All-America Fourth Team.',
+    description: 'Selected as a midfielder on the 2026 United Soccer Coaches NCAA Division III Men’s All-America Fourth Team, becoming the seventh All-American in Carnegie Mellon men’s soccer history.',
     sources: [
       { url: 'https://unitedsoccercoaches.org/2026-united-soccer-coaches-ncaa-division-iii-mens-all-america-teams-announced/', label: 'Official All-America teams' },
       { url: 'https://athletics.cmu.edu/sports/msoc/2026-27/releases/20261203pcm8ov', label: 'CMU Athletics announcement' },
+    ],
+  },
+  {
+    title: 'NCAA Division III Men’s Soccer All-Tournament Team',
+    years: '2026',
+    description: 'Dominic Hoar-Weiler and teammate Tristan Gonzalez became the first two players in Carnegie Mellon men’s soccer history named to the NCAA Division III All-Tournament Team.',
+    logo: tartanLogo,
+    logoAlt: 'Tartan Athletics Logo',
+    sources: [
+      { url: 'https://www.cortlandreddragons.com/news/2026/12/6/mens-soccer-national-champs-cortland-mens-soccer-claims-programs-first-national-title-with-2-1-win-over-amherst.aspx', label: 'All-Tournament Team · Cortland Athletics' },
     ],
   },
   {

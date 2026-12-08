@@ -3005,7 +3005,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: clamp(0.8rem, 3vw, 1.85rem);
+  gap: clamp(0.7rem, 2.8vw, 1.5rem);
   padding: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid #d0b47c;
   border-radius: 0.4rem;
@@ -3018,7 +3018,8 @@
 .soccer-honor-seal {
   display: grid;
   place-items: center;
-  width: clamp(2rem, 7.5vw, 3.9rem);
+  flex: none;
+  width: 1.3rem;
   aspect-ratio: 1;
   border: 1px solid #a47532;
   border-radius: 50%;
@@ -3026,10 +3027,41 @@
 
 .soccer-honor-seal svg { width: 52%; height: 52%; }
 .soccer-honor-content { display: grid; gap: 0.75rem; }
+.soccer-honor-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.soccer-honor-heading-copy {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.soccer-honor-issuer {
+  position: relative;
+  align-self: start;
+  width: clamp(2.85rem, 7vw, 4.25rem);
+  aspect-ratio: 1;
+  border: 1px solid #d0b47c80;
+  border-radius: 0.35rem;
+  background: #fffdf7;
+}
+
+.soccer-honor-issuer img {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 125%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
 .soccer-honor-content .soccer-award-sources { margin-top: 0.3rem; }
 .soccer-honor-content .card-kicker { color: #71501f; }
 .soccer-honor-content h3 { margin: 0; font-size: clamp(1.45rem, 4vw, 2.4rem); line-height: 1.12; }
 .soccer-honor-distinction { font-weight: 700; }
+.soccer-honor-description { max-width: 68ch; }
 
 @media (prefers-reduced-motion: no-preference) {
   .soccer-honor-badge,
@@ -3049,10 +3081,6 @@
   gap: 1rem;
   padding: 1.6rem 0;
   border-top: 1px solid var(--border-soft);
-}
-
-.soccer-award-card:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .soccer-award-card > p {

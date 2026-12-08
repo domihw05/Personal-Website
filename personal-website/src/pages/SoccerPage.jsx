@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import bowdoinHero from '../assets/soccer-matches/bowdoin/EH_08177.jpg'
+import unitedSoccerCoachesShield from '../assets/soccer-awards/united-soccer-coaches-shield.png'
 import SoccerJourney from '../components/SoccerJourney'
 import { soccerAwards, soccerGallery } from '../data/siteContent'
 
@@ -148,12 +149,20 @@ function SoccerPage() {
         </div>
 
         <article className="soccer-honor-feature" id={featuredAward.id} aria-labelledby="soccer-honor-title">
-          <div className="soccer-honor-seal"><HonorStar /></div>
+          <span className="soccer-honor-issuer">
+            <img src={unitedSoccerCoachesShield} alt="United Soccer Coaches shield"
+              width="612" height="792" loading="lazy" decoding="async" />
+          </span>
           <div className="soccer-honor-content">
-            <p className="card-kicker">{featuredAward.years} · National honor</p>
-            <h3 id="soccer-honor-title">{featuredAward.title}</h3>
-            <p className="soccer-honor-distinction">{featuredAward.distinction}</p>
-            <p>{featuredAward.description}</p>
+            <div className="soccer-honor-heading-copy">
+              <p className="card-kicker soccer-honor-kicker">
+                <span className="soccer-honor-seal"><HonorStar /></span>
+                {featuredAward.years} · National honor
+              </p>
+              <h3 id="soccer-honor-title">{featuredAward.title}</h3>
+              <p className="soccer-honor-distinction">{featuredAward.distinction}</p>
+            </div>
+            <p className="soccer-honor-description">{featuredAward.description}</p>
             <div className="soccer-award-sources">
               {featuredAward.sources.map(({ url, label }) => (
                 <a className="section-link" href={url} key={url}>{label}</a>
