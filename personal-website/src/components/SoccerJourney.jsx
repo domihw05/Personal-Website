@@ -58,7 +58,7 @@ function TournamentRun() {
           <h2 id="soccer-tournament-title">Road to the Final Four.</h2>
         </div>
         <p className="soccer-journey-lead">
-          I headed in the late winner against Lynchburg, then scored again against Bowdoin to help send us to our first Final Four. In Columbus, we fell 1–0 to SUNY Cortland on a golden goal in overtime. It was a heartbreaking way to end the run, but I’m proud of what we did together.
+          I headed in the late winner against Lynchburg, then scored again against Bowdoin to help send us to our first Final Four. In Columbus, we fell 1–0 to SUNY Cortland on a golden goal in overtime. It was a heartbreaking way to end the run but an incredible journey.
         </p>
       </header>
 

@@ -5,12 +5,7 @@ function ProjectsPage() {
   return (
     <main className="site-shell page-shell">
       <section className="section-grid page-header">
-        <p className="eyebrow">Selected work</p>
-        <h1 className="page-title">Things I&apos;ve built.</h1>
-        <p className="page-intro">
-          Sports analytics, machine learning, and software projects built to
-          answer real questions and make complex ideas easier to use.
-        </p>
+        <h1 className="page-title">Selected Work</h1>
       </section>
 
       <section className="section-grid">

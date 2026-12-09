@@ -273,24 +273,6 @@
   color: inherit;
 }
 
-.hero-lead {
-  max-width: 40ch;
-  margin-top: 1rem;
-  color: #edeee5;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-}
-
-.hero-award {
-  color: var(--hero-gold);
-  text-decoration-color: #dfbd8e80;
-  text-underline-offset: 0.2em;
-}
-
-.hero-award:hover {
-  color: var(--hero-light);
-}
-
 .hero-text,
 .page-intro,
 .info-card p,

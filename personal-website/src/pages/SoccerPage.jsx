@@ -78,7 +78,7 @@ function SoccerPhotoGallery() {
     <section className="section-grid soccer-gallery-section" aria-labelledby="soccer-gallery-title">
       <div className="section-heading">
         <p className="eyebrow">Photos</p>
-        <h2 id="soccer-gallery-title">Moments from the field.</h2>
+        <h2 id="soccer-gallery-title">Soccer Flicks</h2>
       </div>
 
       <div className="soccer-gallery-carousel" ref={viewport}>
