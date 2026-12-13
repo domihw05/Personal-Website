@@ -64,6 +64,27 @@ const galleries = [
       ['EH_08916', 'The Tartans celebrate together behind the Ticket Punched sign.'],
     ],
   },
+  {
+    id: 'cortland',
+    opponent: 'SUNY Cortland',
+    intervalMs: 6400,
+    frames: [
+      ['cortland-1543', 'Dominic Hoar-Weiler and his teammates link arms under the floodlights.', 'center 36%'],
+      ['cortland-0474', 'No. 8 gestures from the sideline beside teammates and a match official.', 'center 25%'],
+      ['cortland-0575', 'Carnegie Mellon huddles in front of the yellow stands at Historic Crew Stadium.'],
+      ['cortland-0608', 'No. 8 strikes the ball near the goalmouth.'],
+      ['cortland-0657', 'No. 8 settles the ball with the goal in the background.'],
+      ['cortland-0783', 'No. 8 carries the ball past a teammate on the turf.'],
+      ['cortland-0812', 'No. 8 dribbles in front of the NCAA championship signage.'],
+      ['cortland-1428', 'No. 8 runs onto the ball as a Cortland player closes in.'],
+      ['cortland-1529', 'The Tartans stand arm in arm in a team huddle.'],
+      ['cortland-1585', 'The Tartans gather in a tight circle on the pitch.', 'center 34%'],
+      ['cortland-2747', 'Dominic Hoar-Weiler at the postgame NCAA press conference.'],
+      ['cortland-2846', 'Carnegie Mellon supporters applaud from the stands.'],
+      ['cortland-2862', 'The Tartans applaud from the pitch after the semifinal.'],
+      ['cortland-2898', 'Carnegie Mellon poses with its NCAA semifinalist trophy.'],
+    ],
+  },
 ]
 
 function photoUrl(gallery, file) {
