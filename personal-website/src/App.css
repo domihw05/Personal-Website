@@ -1301,6 +1301,134 @@
   line-height: 1;
 }
 
+.interest-language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1.35rem;
+}
+
+.interest-language-grid > div {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.9rem;
+}
+
+.interest-language-grid h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.3rem 0 0.5rem;
+  color: var(--heading);
+  font: 500 clamp(1.45rem, 2.7vw, 2rem)/1.1 var(--display);
+}
+
+.interest-language-grid p:not(.interest-language-credential) {
+  max-width: 52ch;
+  margin: 0.3rem 0 0;
+}
+
+.interest-language-credential {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 650;
+}
+
+.interest-schools-title {
+  margin: 1.75rem 0 0.65rem;
+}
+
+.interest-schools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interest-schools a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: var(--heading);
+  font-size: 0.88rem;
+  text-underline-offset: 0.2em;
+}
+
+.interest-schools img {
+  width: auto;
+  height: 2.25rem;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.interest-game-log .interest-search {
+  max-width: 34rem;
+}
+
+.interest-entry-art.interest-game-art img {
+  object-fit: contain;
+}
+
+.interest-catalog-five-star .interest-entry-art {
+  --cover-shimmer-pass: 2.8s;
+  overflow: visible;
+  border-color: #b78a42;
+  border-radius: 0.25rem;
+}
+
+.interest-catalog-five-star .interest-entry-art img {
+  border-radius: inherit;
+}
+
+.interest-catalog-five-star .interest-entry-art::after {
+  position: absolute;
+  inset: -4px;
+  padding: 5px;
+  border-radius: calc(0.25rem + 4px);
+  pointer-events: none;
+  content: '';
+  background:
+    linear-gradient(125deg, transparent 40%, #fffbe3 49%, #ffe3a0 52%, transparent 59%)
+      100% 50% / 300% 100% no-repeat,
+    linear-gradient(145deg, #80521e, #f5d784 28%, #ac762d 52%, #f5d784 77%, #80521e);
+  /* Cut out the center so the sheen never covers the artwork. */
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interest-catalog-five-star .interest-entry-art::after {
+    animation: interest-cover-sheen var(--cover-shimmer-pass) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes interest-cover-sheen {
+  from { background-position: 100% 50%, center; }
+  to { background-position: 0% 50%, center; }
+}
+
+.interest-rating.interest-rating-gold {
+  color: #80570f;
+}
+
+.interest-catalog-five-star .interest-rating.interest-rating-gold {
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  margin-top: 0.25rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(145deg, #fff0ba, #e0ac54);
+  color: #362410;
+}
+
+.interest-rating-stars {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
 .interest-travel {
   --hero-gold: #e5c98e;
   /* The map is 9:5; leave vertical room for its title, controls and caption. */

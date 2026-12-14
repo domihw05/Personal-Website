@@ -24,6 +24,10 @@ import legacy from '../assets/interests/legacy-james-kerr.jpg'
 import theBodyInTheLibrary from '../assets/interests/the-body-in-the-library.jpg'
 import wakeUpDeadMan from '../assets/interests/wake-up-dead-man.jpg'
 import frankenstein from '../assets/interests/frankenstein-2025.jpg'
+import germanInternationalSchool from '../assets/interests/german-international-school.webp'
+import gilkeyMiddleSchool from '../assets/interests/gilkey-middle-school.png'
+import jesuitHighSchool from '../assets/interests/jesuit-high-school.png'
+import carnegieMellon from '../assets/cmu_logo.png'
 import InterestHighlights from '../components/InterestHighlights'
 import TravelMap from '../components/TravelMap'
 import TeamList from '../components/TeamList'
@@ -34,6 +38,7 @@ import library from '../data/interestLibrary.json'
 import { searchInterestEntries } from '../data/interestSearch'
 import { getFilmPosterPath } from '../data/filmPosterIds'
 import { bookCoverSources } from '../data/bookCoverIds'
+import { videoGames } from '../data/videoGames'
 import {
   letterboxdFeedPath,
   letterboxdProfile,
@@ -43,6 +48,17 @@ import {
 
 const shelfPreviewCount = 3
 const catalogBatchSize = 24
+const gameCovers = import.meta.glob('../assets/interests/game-covers/*.jpg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+function gameCoverSource({ title, coverUrl }) {
+  const slug = title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return coverUrl ?? gameCovers[`../assets/interests/game-covers/${slug}.jpg`]
+}
+
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 const rankingPosters = {
   'The Odyssey|2026': odyssey,
@@ -95,16 +111,22 @@ function CoverImage({ image, fallback, width, height }) {
   )
 }
 
-function EntryArtwork({ entry, isBook }) {
+function EntryArtwork({ entry, kind }) {
+  const isBook = kind === 'books'
+  const isGame = kind === 'games'
   const manualBookCover = isBook && bookCovers[`${entry.title}|${entry.author}`]
-  const [image, fallback] = isBook
+  const [image, fallback] = isGame
+    ? [gameCoverSource(entry), null]
+    : isBook
     ? (manualBookCover ? [manualBookCover, null] : bookCoverSources(entry))
     : filmPosterSources(entry)
 
   return (
-    <span className="interest-entry-art" aria-hidden="true">
+    <span className={isGame ? 'interest-entry-art interest-game-art' : 'interest-entry-art'} aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3">
-        {isBook
+        {isGame
+          ? <path d="M7 7h10c2 0 3 1.5 3.5 3.5l1 4c.6 2.3-1.6 3.8-3.2 2.3l-2-1.8H7.7l-2 1.8c-1.6 1.5-3.8 0-3.2-2.3l1-4C4 8.5 5 7 7 7Zm.5 2.5v5m-2.5-2.5h5m5.5 0h1m1.5-1.5h1" />
+          : isBook
           ? <path d="M5 5.5a2 2 0 0 1 2-2h12v17H7a2 2 0 0 1-2-2zm0 12.5a2 2 0 0 1 2-2h12M9 8h6m-6 3h6" />
           : <path d="M3.5 4.5h17v15h-17zm4 0v15m9-15v15m-13-10h4m9 0h4m-17 5h4m9 0h4" />}
       </svg>
@@ -129,30 +151,34 @@ function compareRatings(first, second) {
   return (second.rating ?? -1) - (first.rating ?? -1) || compareRecency(first, second)
 }
 
-function EntryRating({ rating }) {
+function EntryRating({ rating, gold = false, showFullStars = false }) {
   if (rating == null) return null
 
   return (
-    <span className="interest-rating" role="img" aria-label={`Rated ${rating} out of 5`}>
-      <span aria-hidden="true">★ {rating}</span>
+    <span className={gold ? 'interest-rating interest-rating-gold' : 'interest-rating'} role="img" aria-label={`Rated ${rating} out of 5`}>
+      <span className={showFullStars ? 'interest-rating-stars' : undefined} aria-hidden="true">
+        {showFullStars ? '★★★★★' : `★ ${rating}`}
+      </span>
     </span>
   )
 }
 
-function InterestEntry({ entry, isBook }) {
+function InterestEntry({ entry, kind, featured = false }) {
   const date = entryDate(entry)
+  const detail = entry.author || entry.platform
+  const perfectGame = kind === 'games' && entry.rating === 5
 
   return (
     <li className="interest-entry-with-art">
-      <EntryArtwork entry={entry} isBook={isBook} />
+      <EntryArtwork entry={entry} kind={kind} />
       <div className="interest-entry-main">
         <p className="interest-entry-title">
           {entry.url ? <a href={entry.url}>{entry.title}</a> : entry.title}
           {entry.year && <span className="interest-entry-year">{entry.year}</span>}
         </p>
-        {(entry.author || date) && (
+        {(detail || date) && (
           <p className="interest-entry-meta">
-            {entry.author && <span>{entry.author}</span>}
+            {detail && <span>{detail}</span>}
             {date && (
               <time dateTime={date}>
                 {entry.watchedOn ? 'Watched' : entry.finishedOn ? 'Finished' : 'Rated'} {displayDate(date)}
@@ -161,7 +187,7 @@ function InterestEntry({ entry, isBook }) {
           </p>
         )}
       </div>
-      <EntryRating rating={entry.rating} />
+      <EntryRating rating={entry.rating} gold={perfectGame} showFullStars={perfectGame && featured} />
     </li>
   )
 }
@@ -211,6 +237,12 @@ function AnnualFilmRanking({ films }) {
   )
 }
 
+function searchPlaceholder(id) {
+  if (id === 'books') return 'Title or author'
+  if (id === 'games') return 'Title or platform'
+  return 'Title or release year'
+}
+
 function InterestCatalog({ id, title, entries }) {
   const dialog = useRef(null)
   const scrollArea = useRef(null)
@@ -218,7 +250,6 @@ function InterestCatalog({ id, title, entries }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(catalogBatchSize)
-  const isBook = id === 'books'
   const matches = useMemo(() => open ? searchInterestEntries(entries, query) ?? entries : [], [entries, open, query])
   const visible = matches.slice(0, limit)
   const hasMore = limit < matches.length
@@ -271,9 +302,9 @@ function InterestCatalog({ id, title, entries }) {
         {open && (
           <div className="interest-catalog-body" ref={scrollArea}>
             <div className="interest-search interest-catalog-search">
-              <label htmlFor={`${id}-catalog-search`}>Find a {isBook ? 'book' : 'film'}</label>
+              <label htmlFor={`${id}-catalog-search`}>Search all {id}</label>
               <input id={`${id}-catalog-search`} type="search"
-                placeholder={isBook ? 'Title or author' : 'Title or release year'}
+                placeholder={searchPlaceholder(id)}
                 value={query} onChange={searchCatalog}
                 aria-controls={`${id}-catalog-grid`} />
             </div>
@@ -281,16 +312,21 @@ function InterestCatalog({ id, title, entries }) {
               {matches.length === 0 ? `No matching ${id}.` : `${matches.length} of ${entries.length} ${id}`}
             </p>
             <ul className="interest-catalog-grid" id={`${id}-catalog-grid`} role="list">
-              {visible.map((entry, index) => (
-                <li key={`${entry.title}-${entry.year ?? entry.author}-${index}`}>
-                  <EntryArtwork entry={entry} isBook={isBook} />
-                  <p className="interest-entry-title">
-                    {entry.url ? <a href={entry.url}>{entry.title}</a> : entry.title}
-                  </p>
-                  <p className="interest-catalog-meta">{isBook ? entry.author : entry.year}</p>
-                  <EntryRating rating={entry.rating} />
-                </li>
-              ))}
+              {visible.map((entry, index) => {
+                const isFiveStar = entry.rating === 5
+
+                return (
+                  <li key={`${entry.title}-${entry.year ?? entry.author}-${index}`}
+                    className={isFiveStar ? 'interest-catalog-five-star' : undefined}>
+                    <EntryArtwork entry={entry} kind={id} />
+                    <p className="interest-entry-title">
+                      {entry.url ? <a href={entry.url}>{entry.title}</a> : entry.title}
+                    </p>
+                    <p className="interest-catalog-meta">{[entry.author || entry.platform, entry.year].filter(Boolean).join(' · ')}</p>
+                    <EntryRating rating={entry.rating} gold={isFiveStar} />
+                  </li>
+                )
+              })}
             </ul>
             {hasMore && (
               <button ref={moreButton} className="interest-catalog-open" type="button"
@@ -309,47 +345,101 @@ function InterestCatalog({ id, title, entries }) {
 function InterestShelf({ id, title, entries, source }) {
   const [query, setQuery] = useState('')
   const sorted = useMemo(() => [...entries].sort(compareRecency), [entries])
+  const isGame = id === 'games'
+  const favorites = isGame ? sorted.filter((entry) => entry.favorite).sort(compareRatings) : []
   const matches = searchInterestEntries(sorted, query)
-  const visible = matches ?? sorted.slice(0, shelfPreviewCount)
+  const visible = matches ?? (favorites.length ? favorites : sorted).slice(0, shelfPreviewCount)
 
   return (
     <section className="interest-shelf" aria-labelledby={`${id}-title`}>
       <header className="interest-shelf-header">
         <div>
           <h2 id={`${id}-title`}>{title}</h2>
-          <p>{entries.length} logged</p>
+          {entries.length > 0 && <p>{entries.length} logged</p>}
         </div>
         {source}
       </header>
 
-      <div className="interest-search">
+      {entries.length > 0 && <div className="interest-search">
         <label htmlFor={`${id}-search`}>Search all {id}</label>
         <input
           id={`${id}-search`}
           type="search"
-          placeholder={id === 'books' ? 'Title or author' : 'Title or release year'}
+          placeholder={searchPlaceholder(id)}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           aria-controls={`${id}-results`}
         />
-      </div>
+      </div>}
 
       <div id={`${id}-results`}>
         <p className="interest-search-status" role="status">
           {matches === null
-            ? (visible.length ? `Showing ${visible.length} most recent` : `No ${id} logged yet`)
+            ? (visible.length ? (favorites.length ? 'Favorites' : isGame ? 'From the collection' : `Showing ${visible.length} most recent`) : `No ${id} logged yet.`)
             : (matches.length ? `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}` : `No matching ${id}. Try another search.`)}
         </p>
         {visible.length > 0 && (
           <ul className="interest-entries">
             {visible.map((entry, index) => (
               <InterestEntry key={`${entry.title}-${entry.year ?? entry.author}-${index}`}
-                entry={entry} isBook={id === 'books'} />
+                entry={entry} kind={id} featured={matches === null && favorites.length > 0} />
             ))}
           </ul>
         )}
       </div>
       {entries.length > 0 && <InterestCatalog id={id} title={title} entries={sorted} />}
+    </section>
+  )
+}
+
+function Languages() {
+  return (
+    <section className="interest-topic" id="languages" aria-labelledby="languages-title">
+      <p className="eyebrow">Language background</p>
+      <h2 id="languages-title">Languages</h2>
+      <div className="interest-language-grid">
+        <div>
+          <h3><span aria-hidden="true">🇩🇪</span> German</h3>
+          <p className="interest-language-credential">Native speaker</p>
+          <p>German immersion through 8th grade</p>
+        </div>
+        <div>
+          <h3><span aria-hidden="true">🇪🇸</span> Spanish</h3>
+          <p className="interest-language-credential">Seal of Biliteracy</p>
+          <p>AP Spanish exam: 5</p>
+        </div>
+        <div>
+          <h3><span aria-hidden="true">🇺🇸</span> English</h3>
+          <p className="interest-language-credential">Seal of Biliteracy</p>
+        </div>
+      </div>
+      <h3 className="eyebrow interest-schools-title">Schools attended</h3>
+      <ul className="interest-schools" role="list">
+        <li>
+          <a href="https://www.gspdx.org/">
+            <img src={germanInternationalSchool} alt="" width="500" height="103" loading="lazy" />
+            <span>German International School of Portland</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.frenchintl.org/learning-at-french-international/middle-school-6th-8th">
+            <img src={gilkeyMiddleSchool} alt="" width="42" height="42" loading="lazy" />
+            <span>Gilkey International Middle School</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.jesuitportland.org/">
+            <img src={jesuitHighSchool} alt="" width="128" height="128" loading="lazy" />
+            <span>Jesuit High School, Portland</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.cmu.edu/">
+            <img src={carnegieMellon} alt="" width="400" height="400" loading="lazy" />
+            <span>Carnegie Mellon University</span>
+          </a>
+        </li>
+      </ul>
     </section>
   )
 }
@@ -467,9 +557,11 @@ export default function InterestsPage() {
           <h1 id="interests-title">Off the clock.</h1>
         </div>
         <div>
-          <p className="interest-lead">What I watch and read, where I’ve been, and who I root for.</p>
+          <p className="interest-lead">What I watch, read, and play, where I’ve been, and who I root for.</p>
           <nav className="interest-section-links" aria-label="On this page">
             <a className="interest-jump" href="#interest-library">Film &amp; book log</a>
+            <a className="interest-jump" href="#games">Video games</a>
+            <a className="interest-jump" href="#languages">Languages</a>
             <a className="interest-jump" href="#travel">Travel</a>
             <a className="interest-jump" href="#sports">Sports</a>
           </nav>
@@ -511,6 +603,10 @@ export default function InterestsPage() {
           <span>Additional book covers from <a href="https://openlibrary.org/">Open Library</a>.</span>
         </p>
       </section>
+      <div className="interest-topic interest-game-log" id="games">
+        <InterestShelf id="games" title="Video games" entries={videoGames} />
+      </div>
+      <Languages />
       <TravelMap />
       <SportsInterests />
     </main>
