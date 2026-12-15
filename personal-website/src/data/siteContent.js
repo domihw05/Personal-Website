@@ -231,17 +231,43 @@ export const soccerGallery = Object.entries(soccerGalleryImages)
     imageAlt: `Dominic Hoar-Weiler playing for Carnegie Mellon men's soccer, photo ${index + 1}`,
   }))
 
+export const soccerAllAmerica = {
+  athletic: {
+    id: 'all-america',
+    title: '2026 United Soccer Coaches Fourth Team All-American',
+  },
+  academic: {
+    years: '2026',
+    title: 'CSC Second Team Academic All-American',
+    url: 'https://academicallamerica.com/news/2026/12/14/2026-academic-all-america-mens-soccer-teams-announced-for-all-ncaa-and-naia-divisions.aspx',
+  },
+}
+
 export const soccerAwards = [
   {
-    id: 'all-america',
+    ...soccerAllAmerica.athletic,
     featured: true,
-    title: 'United Soccer Coaches All American',
-    years: '2026',
-    distinction: 'NCAA Division III · Fourth Team',
-    description: 'Selected as a midfielder on the 2026 United Soccer Coaches NCAA Division III Men’s All-America Fourth Team, becoming the seventh All-American in Carnegie Mellon men’s soccer history.',
+    distinction: 'NCAA Division III men’s soccer',
+    details: ['Seventh All-American in Carnegie Mellon men’s soccer history'],
     sources: [
       { url: 'https://unitedsoccercoaches.org/2026-united-soccer-coaches-ncaa-division-iii-mens-all-america-teams-announced/', label: 'Official All-America teams' },
       { url: 'https://athletics.cmu.edu/sports/msoc/2026-27/releases/20261203pcm8ov', label: 'CMU Athletics announcement' },
+    ],
+  },
+  {
+    title: soccerAllAmerica.academic.title,
+    years: soccerAllAmerica.academic.years,
+    details: [
+      'College Sports Communicators',
+      'NCAA Division III men’s soccer',
+      'Announced December 15, 2026',
+      '3.92 GPA, Statistics and Machine Learning',
+      'Third Carnegie Mellon men’s soccer player to earn United Soccer Coaches All-America and CSC Academic All-America honors in the same season',
+    ],
+    logo: cmuLogo,
+    logoAlt: 'Carnegie Mellon University Logo',
+    sources: [
+      { url: soccerAllAmerica.academic.url, label: 'Official CSC Academic All-America announcement' },
     ],
   },
   {
@@ -267,7 +293,7 @@ export const soccerAwards = [
   {
     title: 'CSC Academic All-District',
     years: '2024, 2026',
-    description: 'Named to the NCAA Division III men’s soccer Academic All-District team by College Sports Communicators and advanced to the 2026 Academic All-America ballot.',
+    description: 'College Sports Communicators Academic All-District team, NCAA Division III men’s soccer.',
     logo: cmuLogo,
     logoAlt: 'Carnegie Mellon University Logo',
     sources: [

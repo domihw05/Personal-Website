@@ -1,5 +1,7 @@
 import matchPhoto from '../assets/Soccer Gallery Optimized/12-match.jpg'
 import matchPhotoLarge from '../assets/optimized/night-match-2400.jpg'
+import { Link } from 'react-router-dom'
+import { soccerAllAmerica } from '../data/siteContent'
 
 export default function HomeHero() {
   return (
@@ -19,6 +21,13 @@ export default function HomeHero() {
           <h1 id="home-title">
             Dominic <span>Hoar-Weiler</span>
           </h1>
+          <ul className="hero-credentials" aria-label="Soccer credentials">
+            <li>Carnegie Mellon men&apos;s soccer captain</li>
+            <li>
+              <Link to={`/soccer#${soccerAllAmerica.athletic.id}`}>{soccerAllAmerica.athletic.title}</Link>
+            </li>
+            <li><a href={soccerAllAmerica.academic.url}>{soccerAllAmerica.academic.years} {soccerAllAmerica.academic.title}</a></li>
+          </ul>
           <div className="hero-actions">
             <a href="#work" className="hero-work-link">
               View selected work <span aria-hidden="true">↓</span>

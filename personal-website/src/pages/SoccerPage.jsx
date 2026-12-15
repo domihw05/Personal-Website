@@ -17,6 +17,14 @@ function HonorStar() {
   )
 }
 
+function AwardDetails({ details }) {
+  return (
+    <ul className="soccer-award-details">
+      {details.map((detail) => <li key={detail}>{detail}</li>)}
+    </ul>
+  )
+}
+
 function SoccerPhotoGallery() {
   const viewport = useRef(null)
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0)
@@ -170,12 +178,12 @@ function SoccerPage() {
             <div className="soccer-honor-heading-copy">
               <p className="card-kicker soccer-honor-kicker">
                 <span className="soccer-honor-seal"><HonorStar /></span>
-                {featuredAward.years} · National honor
+                National honor
               </p>
               <h3 id="soccer-honor-title">{featuredAward.title}</h3>
               <p className="soccer-honor-distinction">{featuredAward.distinction}</p>
             </div>
-            <p className="soccer-honor-description">{featuredAward.description}</p>
+            <AwardDetails details={featuredAward.details} />
             <div className="soccer-award-sources">
               {featuredAward.sources.map(({ url, label }) => (
                 <a className="section-link" href={url} key={url}>{label}</a>
@@ -205,7 +213,7 @@ function SoccerPage() {
                   <h3>{award.title}</h3>
                 </div>
               </div>
-              <p>{award.description}</p>
+              {award.details ? <AwardDetails details={award.details} /> : <p>{award.description}</p>}
               {award.sources?.length > 0 && (
                 <div className="soccer-award-sources">
                   {award.sources.map(({ url, label }) => (
